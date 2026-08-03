@@ -1,4 +1,4 @@
-# research-finder
+# LabMatch
 
 Searchable directory of 100 academic research labs across 15 fields and 35 universities.
 Built to make cold-emailing professors less painful.
