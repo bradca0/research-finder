@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+# research-finder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A searchable directory of academic research labs, built to make cold-emailing
+professors less painful. Browse 100 labs across 15 fields and 35 universities,
+filter by field or institution, and open a lab profile with its principal
+investigator, research focus, and contact address.
 
-## Available Scripts
+**Live:** https://research-finder-drab.vercel.app
 
-In the project directory, you can run:
+## Why
 
-### `npm start`
+Finding a lab to reach out to normally means trawling a dozen university
+department pages that are each organised differently. The useful facts — who
+runs the lab, what it actually works on, and how to contact them — are the same
+every time, so they belong in one place with a consistent shape.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What it does
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Browse** all 100 labs, each with its PI, university, field, topic tags, and a
+  one-line description of the research.
+- **Search** by lab name, principal investigator, or university.
+- **Filter** by field — Computer Science, Neuroscience, Physics, Economics,
+  Mathematics, Public Policy, and ten others.
+- **Open a profile** for any lab to see its full detail and contact address.
 
-### `npm test`
+## Running it
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start        # http://localhost:3000
+npm run build    # production bundle
+```
 
-### `npm run build`
+React (Create React App), no backend — the lab data is a static module in
+`src/labsData.js`, so the whole thing deploys as a static site.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+  App.js         routing and shared state
+  LabsScreen.js  list, search, and field filtering
+  ProfileScreen.js  single-lab detail view
+  labsData.js    the 100-lab dataset
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Limitations
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The dataset is hand-curated and static, so it goes stale as faculty move and
+labs change focus; refreshing it means editing `labsData.js`. Contact addresses
+are the publicly listed university ones. Coverage skews toward large US research
+universities, which is where the listings were easiest to verify, not a judgement
+about where good work happens.
